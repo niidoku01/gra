@@ -1,0 +1,85 @@
+.navbar {
+  background: blue;
+  padding: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.nav-brand {
+  color:    rgb(0, 0, 0) !important;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 15px 0;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.3s;
+}
+
+.nav-brand:hover {
+  opacity: 0.9;
+  color: white !important;
+}
+
+.nav-brand img {
+  height: 150px;
+  margin-right: 10px;
+  filter: brightness(1.1) drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.nav-logo {
+  height: 100px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin: 0;
+}
+
+.nav-menu li a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 15px;
+  display: block;
+  transition: background-color 0.3s;
+  border-radius: 4px;
+}
+
+.nav-menu li a:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-name {
+  color: white;
+  font-weight: 500;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+  background-color: #e74c3c;
+  color: white;
+}
+
+.btn-sm:hover {
+  background-color: #c0392b;
+}

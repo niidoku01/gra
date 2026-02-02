@@ -1,0 +1,101 @@
+.dashboard {
+  padding: 30px 20px;
+}
+
+.dashboard h1 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.welcome {
+  color: #7f8c8d;
+  margin-bottom: 30px;
+  font-size: 18px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.stat-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.stat-status {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.quick-actions {
+  margin-bottom: 30px;
+}
+
+.quick-actions h2 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.recent-filings h2 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-draft {
+  background-color: #f39c12;
+  color: white;
+}
+
+.status-submitted {
+  background-color: #3498db;
+  color: white;
+}
+
+.status-under_review {
+  background-color: #9b59b6;
+  color: white;
+}
+
+.status-approved {
+  background-color: #27ae60;
+  color: white;
+}
+
+.status-rejected {
+  background-color: #e74c3c;
+  color: white;
+}

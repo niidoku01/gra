@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: udtms-postgres
+    environment:
+      POSTGRES_DB: udtms_gra
+      POSTGRES_USER: gra_user
+      POSTGRES_PASSWORD: gra_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - udtms-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gra_user -d udtms_gra"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: udtms-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DATABASE_URL: jdbc:postgresql://postgres:5432/udtms_gra
+      DATABASE_USERNAME: gra_user
+      DATABASE_PASSWORD: gra_password
+      JWT_SECRET: ${JWT_SECRET:-YourSecretKeyHereMustBeAtLeast256BitsLongForHS256AlgorithmToWorkProperlyAndSecurely}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - udtms-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: udtms-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - udtms-network
+
+volumes:
+  postgres_data:
+
+networks:
+  udtms-network:
+    driver: bridge
